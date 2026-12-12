@@ -13,7 +13,7 @@ Bundled API manual: `API documentation.docx` V1.3 (2025-12-05).
 
 ## Contents
 
-```
+```text
 .
 ├── smdt.jar                  # SDK library (use SmdtManagerNew)
 ├── SmdtApiDemo.apk           # Prebuilt demo APK for on-device trial

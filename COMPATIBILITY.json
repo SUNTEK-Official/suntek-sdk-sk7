@@ -1,0 +1,15 @@
+{
+  "sdkVersion": "2.0.0",
+  "supportedModels": ["SK7"],
+  "targetFirmware": "SUNTEK SK7 Android 11–14 (smdtserver >= V3.1.1-release)",
+  "verifiedFirmware": [
+    "V14.3.20251104.110851-ldw.userdebug (Android 14 / API V3.1.1-release)"
+  ],
+  "androidSdk": 34,
+  "minSdk": 26,
+  "javaBytecode": 8,
+  "serviceName": "smdtserver",
+  "artifacts": {
+    "sdkJar": "sdk/suntek-kiosk-sdk-v2.0.0.jar"
+  }
+}
