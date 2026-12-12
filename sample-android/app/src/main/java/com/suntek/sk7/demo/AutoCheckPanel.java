@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
@@ -22,18 +22,18 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.DeviceInfo;
-import com.suntek.kiosk.sdk.DisplayStatus;
-import com.suntek.kiosk.sdk.GpioDirection;
-import com.suntek.kiosk.sdk.GpioState;
-import com.suntek.kiosk.sdk.KioskHealthReport;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.NetworkStatus;
-import com.suntek.kiosk.sdk.RelayMode;
-import com.suntek.kiosk.sdk.SdkBuildInfo;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
-import com.suntek.kiosk.sdk.UsbEscPosPrinter;
-import com.suntek.kiosk.sdk.Ws2812bLedController;
+import com.suntek.sk7.sdk.DeviceInfo;
+import com.suntek.sk7.sdk.DisplayStatus;
+import com.suntek.sk7.sdk.GpioDirection;
+import com.suntek.sk7.sdk.GpioState;
+import com.suntek.sk7.sdk.KioskHealthReport;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.NetworkStatus;
+import com.suntek.sk7.sdk.RelayMode;
+import com.suntek.sk7.sdk.SdkBuildInfo;
+import com.suntek.sk7.sdk.SuntekSk7Device;
+import com.suntek.sk7.sdk.UsbEscPosPrinter;
+import com.suntek.sk7.sdk.Ws2812bLedController;
 
 import java.util.ArrayDeque;
 import java.util.List;
@@ -179,7 +179,7 @@ final class AutoCheckPanel {
         clearReport();
         Thread t = new Thread(() -> {
             try {
-                KioskHealthReport report = SuntekKioskDevice.getInstance(activity).diagnoseSystemHealth();
+                KioskHealthReport report = SuntekSk7Device.getInstance(activity).diagnoseSystemHealth();
                 appendLog(DemoI18n.t("=== SK7 固件与系统健康体检 ===", "=== SK7 Platform Health Audit ==="));
                 for (String line : report.toSummaryString().split("\n")) {
                     appendLog(line);
@@ -206,7 +206,7 @@ final class AutoCheckPanel {
 
     private void runSuite(boolean includeSdkCore) {
         int[] counts = new int[3]; // [pass, fail, skip]
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
 
         appendLog(String.format(Locale.US,
                 DemoI18n.t("SUNTEK SK7 自检 | SDK v%s | 含核心接口=%s",

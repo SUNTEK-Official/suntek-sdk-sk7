@@ -6,4 +6,4 @@ This repository distributes official **SUNTEK Technology Co., Ltd.** documentati
 
 ## Notes
 
-Includes `sdk/suntek-kiosk-sdk-v2.0.0.jar` and the 8-module `sample-android/` reference project (`com.suntek.kiosk.demo`). The legacy `v1.0.0` board SDK (`sdk/smdt.jar`) and `SmdtApiDemo` remain archived in the `v1.0.0` release on branch `legacy/v1`.
+Includes `sdk/suntek-sk7-sdk-v2.0.0.jar` and the 8-module `sample-android/` reference project (`com.suntek.sk7.demo`). The legacy `v1.0.0` board SDK (`sdk/smdt.jar`) and `SmdtApiDemo` remain archived in the `v1.0.0` release on branch `legacy/v1`.

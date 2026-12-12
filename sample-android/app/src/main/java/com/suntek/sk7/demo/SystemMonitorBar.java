@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.util.Locale;
 import java.util.concurrent.Executors;
@@ -160,7 +160,7 @@ final class SystemMonitorBar {
     private void sampleAndRender() {
         if (destroyed) return;
         try {
-            SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity.getApplicationContext());
+            SuntekSk7Device dev = SuntekSk7Device.getInstance(activity.getApplicationContext());
             lastCpuUsage = formatCpuPercent(dev.getCpuUsage());
             lastCpuTemp = formatTemp(dev.getCpuTemperature());
             readMemoryInfo();

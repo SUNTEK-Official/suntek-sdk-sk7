@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [2.0.0] - 2026-12-12
 
 ### Added
-- **Unified SK7 Kiosk SDK (`sdk/suntek-kiosk-sdk-v2.0.0.jar`)**: Introduced Java 8 package `com.suntek.kiosk.sdk` (`SuntekKioskDevice`, `DeviceInfo`, `DisplayStatus`, `NetworkStatus`, `KioskHealthReport`, `KioskError`, `KioskResult`, `Callbacks`) with embedded consumer ProGuard rules (`META-INF/proguard/suntek-kiosk-sdk.pro`), immutable-info/bounds IPC caching, 1,000 ms single-flight dynamic telemetry caching, fail-closed `SdkValidators`, leak-free callback reference clearing, and platform controls (`diagnoseSystemHealth`, `setBluetoothEnabled`, `rebootByMcu`, `cleanRecentTasks`, boot app, daemon app, status-bar drag lock, soft keyboard lock, timezone/time/NTP, and USB/SD unmount).
+- **Unified SK7 Kiosk SDK (`sdk/suntek-sk7-sdk-v2.0.0.jar`)**: Introduced Java 8 package `com.suntek.sk7.sdk` (`SuntekSk7Device`, `DeviceInfo`, `DisplayStatus`, `NetworkStatus`, `KioskHealthReport`, `KioskError`, `KioskResult`, `Callbacks`) with embedded consumer ProGuard rules (`META-INF/proguard/suntek-sk7-sdk.pro`), immutable-info/bounds IPC caching, 1,000 ms single-flight dynamic telemetry caching, fail-closed `SdkValidators`, leak-free callback reference clearing, and platform controls (`diagnoseSystemHealth`, `setBluetoothEnabled`, `rebootByMcu`, `cleanRecentTasks`, boot app, daemon app, status-bar drag lock, soft keyboard lock, timezone/time/NTP, and USB/SD unmount).
 - **Standard Peripheral Utilities**:
   - Added `UsbBarcodeScanner` implementing dual-mode `DIRECT_USB_HID` (direct `UsbManager` interrupt-IN claim with O(1) HID report decoding) and `KEY_EVENT` Pre-IME / Activity streaming fallback.
   - Added `UsbEscPosPrinter` (`Closeable`) for Android `UsbManager` thermal receipt printer discovery, configurable 4096 B bulk transfer with `writeWithReconnect` auto-recovery, native `GS ( k` QR codes, and paper cutting.
@@ -17,8 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Machine-Readable Compatibility Manifest**: Added `COMPATIBILITY.json` recording verified SK7 Android 14 runtime baselines.
 
 ### Changed
-- Replaced the legacy `sample-android/` Gradle 5.6.4 project with the 8-module `com.suntek.kiosk.demo` reference project (the `v1.0.0` JAR and sample project remain archived under the `v1.0.0` release on branch `legacy/v1`).
-- Updated `sdk/` on `main` to ship `suntek-kiosk-sdk-v2.0.0.jar` exclusively so builds never encounter duplicate class conflicts.
+- Replaced the legacy `sample-android/` Gradle 5.6.4 project with the 8-module `com.suntek.sk7.demo` reference project (the `v1.0.0` JAR and sample project remain archived under the `v1.0.0` release on branch `legacy/v1`).
+- Updated `sdk/` on `main` to ship `suntek-sk7-sdk-v2.0.0.jar` exclusively so builds never encounter duplicate class conflicts.
 - Updated `README.md` with version selection, Release download links, SHA-256 verification commands, and support contact (`support@suntekai.com`).
 
 ## [1.0.0] - 2026-11-18

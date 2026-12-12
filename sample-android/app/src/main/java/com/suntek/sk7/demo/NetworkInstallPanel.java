@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.Manifest;
 import android.app.Activity;
@@ -19,9 +19,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.NetworkStatus;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.NetworkStatus;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.io.File;
 import java.util.List;
@@ -115,13 +115,13 @@ final class NetworkInstallPanel {
 
         btnNet.setOnClickListener(v -> runBg(this::queryNetworkState));
         btnToggleBt.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
             boolean next = !dev.isBluetoothEnabled();
             KioskResult<Void> r = dev.setBluetoothEnabled(next);
             setOutput(DemoI18n.t("设置蓝牙=", "setBluetoothEnabled(") + next + "): " + r);
         }));
         btnWhitelist.setOnClickListener(v -> runBg(() -> {
-            List<String> list = SuntekKioskDevice.getInstance(activity).getAppWhitelist();
+            List<String> list = SuntekSk7Device.getInstance(activity).getAppWhitelist();
             setOutput(DemoI18n.t("安装白名单 (", "Install Whitelist (") + list.size() + "): " + list);
         }));
         btnPkgReceiver.setOnClickListener(v -> togglePkgReceiver());
@@ -145,7 +145,7 @@ final class NetworkInstallPanel {
     }
 
     private void queryNetworkState() {
-        KioskResult<NetworkStatus> res = SuntekKioskDevice.getInstance(activity).getNetworkStatus();
+        KioskResult<NetworkStatus> res = SuntekSk7Device.getInstance(activity).getNetworkStatus();
         WifiManager wm = (WifiManager) activity.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         BluetoothManager bm = (BluetoothManager) activity.getSystemService(Context.BLUETOOTH_SERVICE);
         BluetoothAdapter bt = bm != null ? bm.getAdapter() : null;
@@ -209,7 +209,7 @@ final class NetworkInstallPanel {
             return;
         }
         setOutput(DemoI18n.t("正在提交静默安装：", "Submitting silent install: ") + path);
-        SuntekKioskDevice.getInstance(activity).silentInstallApk(path, (pkg, err, detail) ->
+        SuntekSk7Device.getInstance(activity).silentInstallApk(path, (pkg, err, detail) ->
                 setOutput(String.format(Locale.US,
                         DemoI18n.t("安装结果: 包名=%s, 状态=%s, 详情=%s",
                                 "Install result: pkg=%s, err=%s, detail=%s"),

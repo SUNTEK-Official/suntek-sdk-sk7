@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.content.Context;
 import android.content.SharedPreferences;

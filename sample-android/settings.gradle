@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SuntekKioskSdkSample"
+rootProject.name = "SuntekSk7SdkSample"
 include ':app'

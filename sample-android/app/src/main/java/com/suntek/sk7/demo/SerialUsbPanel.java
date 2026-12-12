@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.content.Context;
@@ -13,8 +13,8 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -24,7 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Module 5: Serial UART control (via SuntekKioskDevice) and USB device tree / USB power control panel.
+ * Module 5: Serial UART control (via SuntekSk7Device) and USB device tree / USB power control panel.
  */
 final class SerialUsbPanel {
     private static final String[] UART_NAMES = {"uart0", "uart1", "uart2", "uart4", "uart6", "uart7", "uart9"};
@@ -69,7 +69,7 @@ final class SerialUsbPanel {
         scrollRoot.addView(body);
         rootView.addView(scrollRoot);
 
-        // Card 1: UART via SuntekKioskDevice
+        // Card 1: UART via SuntekSk7Device
         LinearLayout uartCard = UiKit.makeCard(activity);
         uartCard.addView(UiKit.makeSectionHeader(
                 activity,
@@ -155,7 +155,7 @@ final class SerialUsbPanel {
         destroyed = true;
         if (activeOpenedPath != null) {
             try {
-                SuntekKioskDevice.getInstance(activity).closeUart(activeOpenedPath);
+                SuntekSk7Device.getInstance(activity).closeUart(activeOpenedPath);
             } catch (Throwable ignored) {
             }
             activeOpenedPath = null;
@@ -164,7 +164,7 @@ final class SerialUsbPanel {
     }
 
     private void listSerialNodes(String name) {
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
         String resolved = dev.resolveUartPath(name);
         List<String> nodes = dev.listDetectedSerialNodes();
         setOutput(String.format(Locale.US,
@@ -174,7 +174,7 @@ final class SerialUsbPanel {
     }
 
     private void openAndListenUart(String name, int baud) {
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
         String path = dev.resolveUartPath(name);
         if (path.isEmpty()) {
             setOutput(DemoI18n.t("无法解析串口路径：", "Failed to resolve UART path for ") + name);
@@ -195,7 +195,7 @@ final class SerialUsbPanel {
     }
 
     private void sendUart(String selectedName, String raw) {
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
         String path = activeOpenedPath != null
                 ? activeOpenedPath
                 : dev.resolveUartPath(selectedName);
@@ -205,7 +205,7 @@ final class SerialUsbPanel {
     }
 
     private void closeActiveUart(String selectedName) {
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
         String path = activeOpenedPath != null
                 ? activeOpenedPath
                 : dev.resolveUartPath(selectedName);
@@ -236,7 +236,7 @@ final class SerialUsbPanel {
     }
 
     private void queryUsbPower() {
-        SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+        SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
         int otg = dev.getUsbPower(0, 1);
         int host0 = dev.getUsbPower(1, 0);
         int host1 = dev.getUsbPower(1, 1);

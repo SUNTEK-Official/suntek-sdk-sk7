@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.Manifest;
 import android.app.Activity;
@@ -29,7 +29,7 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Collections;
@@ -182,7 +182,7 @@ final class AudioCameraPanel {
         btnTone.setOnClickListener(v -> playTestTone());
         btnRec.setOnClickListener(v -> recordAndPlayback());
         btnMute.setOnClickListener(v -> runCtrl(() -> {
-            SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
             boolean next = !dev.isVolumeMuted();
             dev.setVolumeMute(next);
             setStatus(DemoI18n.t("静音状态=", "Muted=") + dev.isVolumeMuted());
@@ -221,7 +221,7 @@ final class AudioCameraPanel {
 
     private void loadInitialAudioStateAsync() {
         runCtrl(() -> {
-            SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
             final int max = Math.max(1, dev.getVolumeMax());
             final int cur = Math.max(0, Math.min(max, dev.getVolume()));
             final boolean aec = AcousticEchoCanceler.isAvailable();
@@ -247,7 +247,7 @@ final class AudioCameraPanel {
         runCtrl(() -> {
             int val = pendingVolume.getAndSet(-1);
             if (val >= 0 && !destroyed) {
-                SuntekKioskDevice.getInstance(activity).setVolume(val);
+                SuntekSk7Device.getInstance(activity).setVolume(val);
             }
         });
     }

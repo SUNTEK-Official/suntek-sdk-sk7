@@ -11,7 +11,7 @@
 
   <p>
     <strong>Official Hardware SDK &amp; Reference Kit (<code>v2.0.0</code>)</strong> &middot; <em>Enjoy Smarter Service</em><br>
-    Unified Java 8 Android SDK (<code>sdk/suntek-kiosk-sdk-v2.0.0.jar</code> / <code>SuntekKioskDevice</code>) and 8-module customer reference Demo for <strong>SK7</strong> self-service kiosks by <strong>SUNTEK Technology Co., Ltd.</strong>
+    Unified Java 8 Android SDK (<code>sdk/suntek-sk7-sdk-v2.0.0.jar</code> / <code>SuntekSk7Device</code>) and 8-module customer reference Demo for <strong>SK7</strong> self-service kiosks by <strong>SUNTEK Technology Co., Ltd.</strong>
   </p>
 
   <p>
@@ -47,11 +47,11 @@ adb shell service list | grep -i smdt
 
 | Track | Branch & Release | SDK Package & Entry Point | Recommended For |
 | :--- | :--- | :--- | :--- |
-| **Current Unified SDK (`v2.0.0`)** | **`main` -> [`v2.0.0`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases)** | `sdk/suntek-kiosk-sdk-v2.0.0.jar`<br>`com.suntek.kiosk.sdk.SuntekKioskDevice` | All new Android 11 - 14 kiosk apps, USB HID scanning, ESC/POS printing, WS2812B LED control, and typed error handling |
+| **Current Unified SDK (`v2.0.0`)** | **`main` -> [`v2.0.0`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases)** | `sdk/suntek-sk7-sdk-v2.0.0.jar`<br>`com.suntek.sk7.sdk.SuntekSk7Device` | All new Android 11 - 14 kiosk apps, USB HID scanning, ESC/POS printing, WS2812B LED control, and typed error handling |
 | **Archived Legacy SDK (`v1.0.0`)** | **[`legacy/v1`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/tree/legacy/v1) -> [`v1.0.0` Release](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases/tag/v1.0.0)** | `sdk/smdt.jar`<br>`android.app.smdt.SmdtManagerNew` | Existing maintenance projects already built directly against `SmdtManagerNew` and the original `SmdtApiDemo` |
 
 > [!NOTE]
-> Upgrading from `v1.0.0` (`sdk/smdt.jar`)? Follow [docs/migration-v1-to-v2.md](./docs/migration-v1-to-v2.md). Never bundle both `smdt.jar` and `suntek-kiosk-sdk-v2.0.0.jar` in the same Android module.
+> Upgrading from `v1.0.0` (`sdk/smdt.jar`)? Follow [docs/migration-v1-to-v2.md](./docs/migration-v1-to-v2.md). Never bundle both `smdt.jar` and `suntek-sk7-sdk-v2.0.0.jar` in the same Android module.
 
 ---
 
@@ -70,7 +70,7 @@ adb shell service list | grep -i smdt
     </td>
     <td valign="top" width="62%">
       <ul>
-        <li><strong>Unified Java 8 SDK</strong>: Strongly-typed <code>SuntekKioskDevice</code> facade with pure-English <code>KioskError</code> diagnostics</li>
+        <li><strong>Unified Java 8 SDK</strong>: Strongly-typed <code>SuntekSk7Device</code> facade with pure-English <code>KioskError</code> diagnostics</li>
         <li><strong>Unattended Kiosk Control</strong>: Hardware watchdog feeding, LCD backlight, immersive bar lock, and RTC power schedule</li>
         <li><strong>Integrated Peripheral Helpers</strong>: Commercial dual-mode USB HID barcode scanner (<code>UsbBarcodeScanner</code>), high-throughput USB ESC/POS receipt printer (<code>UsbEscPosPrinter</code>), and concurrent-probing serial WS2812B LED controller (<code>Ws2812bLedController</code>)</li>
         <li><strong>8-Module Reference Demo</strong>: Modern Gradle 8.13 / AGP 8.11.2 Light-theme bilingual (EN / ZH) sample project</li>
@@ -90,8 +90,8 @@ adb shell service list | grep -i smdt
 
 ## Architecture & Key Capabilities
 
-- **Single Zero-Stub JAR (`suntek-kiosk-sdk-v2.0.0.jar`)**: Pure Java 8 bytecode (`major version 52`) with embedded R8 / ProGuard rules (`META-INF/proguard/suntek-kiosk-sdk.pro`).
-- **Kiosk System & Display Facade (`SuntekKioskDevice`)**: Device identity (cached static info + 4-IPC dynamic telemetry), display/backlight, status/navigation/gesture/pull-down/IME locks, boot/daemon app control, timezone/NTP, hardware watchdog, Ethernet/Wi-Fi status, silent APK install/uninstall (protected OS package guard), GPIO, UART, and relay with leak-free listener management.
+- **Single Zero-Stub JAR (`suntek-sk7-sdk-v2.0.0.jar`)**: Pure Java 8 bytecode (`major version 52`) with embedded R8 / ProGuard rules (`META-INF/proguard/suntek-sk7-sdk.pro`).
+- **Kiosk System & Display Facade (`SuntekSk7Device`)**: Device identity (cached static info + 4-IPC dynamic telemetry), display/backlight, status/navigation/gesture/pull-down/IME locks, boot/daemon app control, timezone/NTP, hardware watchdog, Ethernet/Wi-Fi status, silent APK install/uninstall (protected OS package guard), GPIO, UART, and relay with leak-free listener management.
 - **Standard Peripheral Utilities**:
   - `UsbBarcodeScanner`: Commercial dual-mode USB HID scanner engine (`DIRECT_USB_HID` interrupt-IN claim bypassing `InputDispatcher` + `KEY_EVENT` streaming fallback, O(1) HID report decoder, and `Closeable` lifecycle).
   - `UsbEscPosPrinter`: `Closeable` Android `UsbManager` thermal receipt printer helper (`Class 7/1`, configurable 4096 B bulk streaming, native `GS ( k` QR codes, and paper cut).
@@ -99,7 +99,7 @@ adb shell service list | grep -i smdt
 
 ```mermaid
 flowchart LR
-    KioskApp["Your Kiosk App"] --> SDK["suntek-kiosk-sdk-v2.0.0.jar (com.suntek.kiosk.sdk)"]
+    KioskApp["Your Kiosk App"] --> SDK["suntek-sk7-sdk-v2.0.0.jar (com.suntek.sk7.sdk)"]
     SDK --> SysSvc["Preinstalled Kiosk System Service"]
     SDK --> Printer["UsbEscPosPrinter (Android UsbManager)"]
     SDK --> Led["Ws2812bLedController (Serial UART)"]
@@ -116,15 +116,15 @@ suntek-sdk-sk7/
 │   ├── banner-sk7.webp
 │   └── prod-sk7.webp
 ├── sdk/
-│   └── suntek-kiosk-sdk-v2.0.0.jar       # Java 8 SK7 Kiosk SDK with bundled ProGuard rules
+│   └── suntek-sk7-sdk-v2.0.0.jar       # Java 8 SK7 Kiosk SDK with bundled ProGuard rules
 ├── sample-android/                       # Modern Android Studio / Gradle 8.13 reference Demo
 │   ├── build.gradle
 │   ├── settings.gradle
 │   └── app/
-│       ├── build.gradle                  # Links ../../sdk/suntek-kiosk-sdk-v2.0.0.jar
+│       ├── build.gradle                  # Links ../../sdk/suntek-sk7-sdk-v2.0.0.jar
 │       └── src/main/java/com/suntek/kiosk/demo/
 ├── docs/
-│   ├── api-reference.md                     # Complete com.suntek.kiosk.sdk API, DTO & enum reference
+│   ├── api-reference.md                     # Complete com.suntek.sk7.sdk API, DTO & enum reference
 │   ├── peripheral-integration-guide.md      # Scanner (Direct HID + Pre-IME), Printer, LED, GPIO & NFC
 │   ├── integration-best-practices.md        # Threading, IPC coalescing, Android 12-14 USB, R8 & lifecycle
 │   ├── error-codes-and-troubleshooting.md   # KioskError matrix, peripheral diagnostics & ADB log collection
@@ -143,11 +143,11 @@ suntek-sdk-sk7/
 
 ### Step 1: Add the SDK JAR
 
-Copy `sdk/suntek-kiosk-sdk-v2.0.0.jar` into your module's `app/libs/` directory:
+Copy `sdk/suntek-sk7-sdk-v2.0.0.jar` into your module's `app/libs/` directory:
 
 ```groovy
 dependencies {
-    implementation files('libs/suntek-kiosk-sdk-v2.0.0.jar')
+    implementation files('libs/suntek-sk7-sdk-v2.0.0.jar')
 }
 ```
 
@@ -157,15 +157,15 @@ dependencies {
 import android.content.Context;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
-import com.suntek.kiosk.sdk.DeviceInfo;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
-import com.suntek.kiosk.sdk.UsbEscPosPrinter;
+import com.suntek.sk7.sdk.DeviceInfo;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.SuntekSk7Device;
+import com.suntek.sk7.sdk.UsbEscPosPrinter;
 import java.util.List;
 
 public class KioskController {
     public void init(Context context) {
-        SuntekKioskDevice kiosk = SuntekKioskDevice.getInstance(context);
+        SuntekSk7Device kiosk = SuntekSk7Device.getInstance(context);
         if (!kiosk.isServiceAvailable()) {
             return;
         }
@@ -209,10 +209,10 @@ Install and run the automated 14-group self-check via ADB:
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -W -n com.suntek.kiosk.demo/.MainActivity --es lang en --ez auto_run true
+adb shell am start -W -n com.suntek.sk7.demo/.MainActivity --es lang en --ez auto_run true
 ```
 
-### Included Demo Modules (`com.suntek.kiosk.demo`)
+### Included Demo Modules (`com.suntek.sk7.demo`)
 
 1. **Auto Check (`AutoCheckPanel`)**: 14-group non-destructive diagnostic suite covering service binding, device identity, display/kiosk bars, reversible SDK write verification, watchdog/RTC, network, UART nodes, USB tree, thermal printer, HID scanner, NFC, GPIO/relay, audio, and Camera2.
 2. **Printer (`PrinterPanel`)**: Standard Android USB Host (`UsbManager`) printer discovery, permission request, test receipt with native QR code (`GS ( k`), custom UTF-8 text, and feed/cut.
@@ -230,13 +230,13 @@ A collapsible bottom **SystemMonitorBar** continuously displays CPU %, RAM usage
 ## Troubleshooting & FAQ
 
 <details>
-<summary><b>How do I migrate from `smdt.jar` (`v1.0.0`) to `suntek-kiosk-sdk-v2.0.0.jar` (`v2.0.0`)?</b></summary>
-<p>Replace `smdt.jar` with `sdk/suntek-kiosk-sdk-v2.0.0.jar` in your Gradle dependencies and switch callers to `com.suntek.kiosk.sdk.SuntekKioskDevice`. Legacy classes remain bundled inside the v2.0.0 JAR for gradual migration—do not keep both JARs in `libs/` simultaneously.</p>
+<summary><b>How do I migrate from `smdt.jar` (`v1.0.0`) to `suntek-sk7-sdk-v2.0.0.jar` (`v2.0.0`)?</b></summary>
+<p>Replace `smdt.jar` with `sdk/suntek-sk7-sdk-v2.0.0.jar` in your Gradle dependencies and switch callers to `com.suntek.sk7.sdk.SuntekSk7Device`. Legacy classes remain bundled inside the v2.0.0 JAR for gradual migration—do not keep both JARs in `libs/` simultaneously.</p>
 </details>
 
 <details>
 <summary><b>Why do some optional methods return `METHOD_UNSUPPORTED` (-7) or `SYSTEM_APP_REQUIRED`?</b></summary>
-<p>Board capabilities vary across hardware revisions, and privileged system-hardware switches require `android.uid.system`. `SuntekKioskDevice` maps all return codes into pure-English `KioskError` constants and `KioskResult` wrappers so third-party apps can degrade gracefully.</p>
+<p>Board capabilities vary across hardware revisions, and privileged system-hardware switches require `android.uid.system`. `SuntekSk7Device` maps all return codes into pure-English `KioskError` constants and `KioskResult` wrappers so third-party apps can degrade gracefully.</p>
 </details>
 
 <details>
@@ -250,14 +250,14 @@ A collapsible bottom **SystemMonitorBar** continuously displays CPU %, RAM usage
 
 | Release | Status | Attached Artifacts | Target Track |
 | :--- | :---: | :--- | :--- |
-| **[`v2.0.0`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases)** | Latest | `suntek-kiosk-sdk-v2.0.0.jar`, `SHA256SUMS.txt` | `main` branch (`SuntekKioskDevice` + peripheral helpers + 8-module Demo) |
+| **[`v2.0.0`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases)** | Latest | `suntek-sk7-sdk-v2.0.0.jar`, `SHA256SUMS.txt` | `main` branch (`SuntekSk7Device` + peripheral helpers + 8-module Demo) |
 | **[`v1.0.0`](https://github.com/SUNTEK-Official/suntek-sdk-sk7/releases/tag/v1.0.0)** | Archived | `smdt.jar`, `SHA256SUMS.txt` | `legacy/v1` branch (original `SmdtManagerNew` JAR + `SmdtApiDemo`) |
 
 Verify artifact integrity with `SHA256SUMS.txt` before distributing:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .\suntek-kiosk-sdk-v2.0.0.jar -Algorithm SHA256
+Get-FileHash .\suntek-sk7-sdk-v2.0.0.jar -Algorithm SHA256
 ```
 
 ```bash

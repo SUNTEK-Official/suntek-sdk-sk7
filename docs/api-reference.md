@@ -1,6 +1,6 @@
-# SUNTEK SK7 Kiosk SDK (`com.suntek.kiosk.sdk`) API Reference
+# SUNTEK SK7 Kiosk SDK (`com.suntek.sk7.sdk`) API Reference
 
-- **SDK Artifact**: `sdk/suntek-kiosk-sdk-v2.0.0.jar` (Java 8 bytecode, `major version 52`)
+- **SDK Artifact**: `sdk/suntek-sk7-sdk-v2.0.0.jar` (Java 8 bytecode, `major version 52`)
 - **Supported Terminals**: SUNTEK SK7 Self-Service Kiosk (Rockchip RK3576, Android 11 - 14, API 26 - 34)
 - **Firmware Service Baseline**: `smdtserver` `V3.1.1-release`
 - **Technical Support**: [support@suntekai.com](mailto:support@suntekai.com)
@@ -14,7 +14,7 @@
 ## Table of Contents
 
 1. [Architecture, Threading & Caching Model](#1-architecture-threading--caching-model)
-2. [`SuntekKioskDevice` API Reference](#2-suntekkioskdevice-api-reference)
+2. [`SuntekSk7Device` API Reference](#2-sunteksk7device-api-reference)
 3. [Peripheral Helpers Summary](#3-peripheral-helpers-summary)
 4. [R8 / ProGuard & Android Manifest Setup](#4-r8--proguard--android-manifest-setup)
 5. [Data Models, Enums & Callbacks](#5-data-models-enums--callbacks)
@@ -23,11 +23,11 @@
 
 ## 1. Architecture, Threading & Caching Model
 
-`suntek-kiosk-sdk-v2.0.0.jar` wraps vendor Binder internals behind a strongly-typed Java 8 facade (`SuntekKioskDevice`) and zero-dependency standard Android peripheral helpers (`UsbBarcodeScanner`, `UsbEscPosPrinter`, `Ws2812bLedController`). Consumer R8/ProGuard rules are embedded inside `META-INF/proguard/suntek-kiosk-sdk.pro`.
+`suntek-sk7-sdk-v2.0.0.jar` wraps vendor Binder internals behind a strongly-typed Java 8 facade (`SuntekSk7Device`) and zero-dependency standard Android peripheral helpers (`UsbBarcodeScanner`, `UsbEscPosPrinter`, `Ws2812bLedController`). Consumer R8/ProGuard rules are embedded inside `META-INF/proguard/suntek-sk7-sdk.pro`.
 
 ```mermaid
 flowchart LR
-    App["Customer Kiosk App"] --> Facade["SuntekKioskDevice (IPC Cache + Validators)"]
+    App["Customer Kiosk App"] --> Facade["SuntekSk7Device (IPC Cache + Validators)"]
     App --> Health["KioskHealthReport (diagnoseSystemHealth)"]
     App --> Scanner["UsbBarcodeScanner (Direct HID / KeyEvent)"]
     App --> Printer["UsbEscPosPrinter (Bulk 4096 B + Reconnect)"]
@@ -47,12 +47,12 @@ flowchart LR
 
 ---
 
-## 2. `SuntekKioskDevice` API Reference
+## 2. `SuntekSk7Device` API Reference
 
 Obtain the application-context-bound singleton:
 
 ```java
-SuntekKioskDevice kiosk = SuntekKioskDevice.getInstance(context);
+SuntekSk7Device kiosk = SuntekSk7Device.getInstance(context);
 ```
 
 ### 2.1 Service Health, Identity & Platform Diagnostics
@@ -88,7 +88,7 @@ SuntekKioskDevice kiosk = SuntekKioskDevice.getInstance(context);
 
 ```java
 // Execute off main thread during application startup
-SuntekKioskDevice kiosk = SuntekKioskDevice.getInstance(context);
+SuntekSk7Device kiosk = SuntekSk7Device.getInstance(context);
 KioskResult<DeviceInfo> infoRes = kiosk.getDeviceInfo();
 if (infoRes.isOk()) {
     DeviceInfo info = infoRes.getValue();
@@ -211,18 +211,18 @@ See [peripheral-integration-guide.md](./peripheral-integration-guide.md) for com
   - `buildInit()`, `buildFeedAndCut(int)`, `buildNativeQrCode(String, int)`, `buildTextTicket(String, boolean)`, `buildTestReceipt(String, String, String)`
 - **`Ws2812bLedController`**:
   - Binary `AA 55` Modbus CRC-16 builders: `buildStaticColorFrame`, `buildSetBrightnessFrame`, `buildSetLedCountFrame`, `buildSetPowerFrame`, `buildQueryStatusFrame`, `buildGetInfoFrame`, `buildFrame`, `isValidReplyFrame`, `crc16Modbus`, `toHexString`.
-  - SELinux `Enforcing`-safe transport: `sendFrameViaKioskService(SuntekKioskDevice, String devPath, byte[] frame)`.
+  - SELinux `Enforcing`-safe transport: `sendFrameViaKioskService(SuntekSk7Device, String devPath, byte[] frame)`.
   - Concurrent local port probing: `findCandidatePorts()`, `probeLedPort(int timeoutMs)`, `sendAndReceive(String port, byte[] frame, int timeoutMs)`, `invalidatePortConfigCache()`.
 
 ---
 
 ## 4. R8 / ProGuard & Android Manifest Setup
 
-`sdk/suntek-kiosk-sdk-v2.0.0.jar` embeds `META-INF/proguard/suntek-kiosk-sdk.pro`, which is automatically picked up by AGP R8 when building release APKs:
+`sdk/suntek-sk7-sdk-v2.0.0.jar` embeds `META-INF/proguard/suntek-sk7-sdk.pro`, which is automatically picked up by AGP R8 when building release APKs:
 
 ```proguard
--keep class com.suntek.kiosk.sdk.** { *; }
--keep interface com.suntek.kiosk.sdk.** { *; }
+-keep class com.suntek.sk7.sdk.** { *; }
+-keep interface com.suntek.sk7.sdk.** { *; }
 -keep class android.app.smdt.** { *; }
 -keep interface android.app.smdt.** { *; }
 -dontwarn android.app.smdt.**

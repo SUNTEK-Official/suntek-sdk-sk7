@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.suntek.kiosk.demo'
+    namespace 'com.suntek.sk7.demo'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.suntek.kiosk.demo"
+        applicationId "com.suntek.sk7.demo"
         minSdk 26
         targetSdk 34
         versionCode 20000
@@ -28,5 +28,5 @@ android {
 }
 
 dependencies {
-    implementation files('../../sdk/suntek-kiosk-sdk-v2.0.0.jar')
+    implementation files('../../sdk/suntek-sk7-sdk-v2.0.0.jar')
 }

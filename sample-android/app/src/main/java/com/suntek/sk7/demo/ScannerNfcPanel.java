@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.app.PendingIntent;
@@ -33,7 +33,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.UsbBarcodeScanner;
+import com.suntek.sk7.sdk.UsbBarcodeScanner;
 
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
@@ -50,7 +50,7 @@ import java.util.concurrent.Executors;
  * KeyEvent streaming fallback + terminal AudioTrack chime) and {@link NfcAdapter} foreground dispatch.
  */
 final class ScannerNfcPanel {
-    private static final String ACTION_USB_SCANNER_PERMISSION = "com.suntek.kiosk.demo.USB_SCANNER_PERMISSION";
+    private static final String ACTION_USB_SCANNER_PERMISSION = "com.suntek.sk7.demo.USB_SCANNER_PERMISSION";
     private static final int MAX_HISTORY = 30;
     private static final int BEEP_SAMPLE_RATE = 16000;
     private static final int BG_IDLE = Color.parseColor("#EFF6FF");

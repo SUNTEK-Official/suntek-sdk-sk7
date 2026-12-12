@@ -1,7 +1,7 @@
 # SUNTEK SK7 Peripheral Integration Guide
 
 - **Target Hardware**: SUNTEK SK7 Self-Service Kiosk (RK3576, Android 14)
-- **SDK Package**: `com.suntek.kiosk.sdk` (`sdk/suntek-kiosk-sdk-v2.0.0.jar`)
+- **SDK Package**: `com.suntek.sk7.sdk` (`sdk/suntek-sk7-sdk-v2.0.0.jar`)
 - **Technical Support**: [support@suntekai.com](mailto:support@suntekai.com)
 
 ---

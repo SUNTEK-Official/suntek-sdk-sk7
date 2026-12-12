@@ -1,9 +1,9 @@
 # Integration Best Practices (SK7)
 
-Production engineering guidelines for integrating `sdk/suntek-kiosk-sdk-v2.0.0.jar` (`com.suntek.kiosk.sdk`) on **SUNTEK SK7** kiosks running Android 11 - 14.
+Production engineering guidelines for integrating `sdk/suntek-sk7-sdk-v2.0.0.jar` (`com.suntek.sk7.sdk`) on **SUNTEK SK7** kiosks running Android 11 - 14.
 
 - **SDK Version**: `2.0.0` (`SdkBuildInfo.SDK_VERSION`)
-- **Sample Reference**: `sample-android/` (`com.suntek.kiosk.demo`)
+- **Sample Reference**: `sample-android/` (`com.suntek.sk7.demo`)
 - **Technical Support**: [support@suntekai.com](mailto:support@suntekai.com)
 
 ---
@@ -14,7 +14,7 @@ Always probe service availability off the main UI thread before issuing system-l
 
 ```java
 executor.execute(() -> {
-    SuntekKioskDevice kiosk = SuntekKioskDevice.getInstance(getApplicationContext());
+    SuntekSk7Device kiosk = SuntekSk7Device.getInstance(getApplicationContext());
     if (!kiosk.isServiceAvailable()) {
         // Gracefully disable hardware-only controls in UI
         return;
@@ -24,13 +24,13 @@ executor.execute(() -> {
 });
 ```
 
-Pass `getApplicationContext()` to `SuntekKioskDevice.getInstance(...)` so the process-wide singleton never retains an `Activity` context.
+Pass `getApplicationContext()` to `SuntekSk7Device.getInstance(...)` so the process-wide singleton never retains an `Activity` context.
 
 ---
 
 ## 2. Threading Rules & IPC Coalescing
 
-`SuntekKioskDevice` performs cross-process Binder IPC to `smdtserver`, and peripheral helpers perform blocking USB/serial I/O. Follow these rules to keep cold startup fast and avoid UI ANRs:
+`SuntekSk7Device` performs cross-process Binder IPC to `smdtserver`, and peripheral helpers perform blocking USB/serial I/O. Follow these rules to keep cold startup fast and avoid UI ANRs:
 
 | API / Operation Group | Call on UI Thread? | Recommended Pattern |
 | :--- | :---: | :--- |
@@ -40,7 +40,7 @@ Pass `getApplicationContext()` to `SuntekKioskDevice.getInstance(...)` so the pr
 | `UsbBarcodeScanner.openDirectHid(...)`, `UsbEscPosPrinter.writeWithReconnect(...)` | **No** | Run USB enumeration, claim, and bulk writes on a dedicated single-thread worker |
 | `Ws2812bLedController.probeLedPort(...)`, `sendAndReceive(...)`, `sendFrameViaKioskService(...)` | **No** | Serial probing and frame I/O wait up to `timeoutMs`; run off main thread |
 | `UsbBarcodeScanner.onKeyEvent(KeyEvent)` (`Mode.KEY_EVENT`) | **Yes (Pre-IME)** | Forward synchronously from root view's `dispatchKeyEventPreIme(KeyEvent)` and handle `Listener` callbacks directly if already on `Looper.getMainLooper()` |
-| `SuntekKioskDevice.releaseListeners()`, `UsbBarcodeScanner.close()`, `UsbEscPosPrinter.close()` | **Yes** | Safe in `Activity.onDestroy()` |
+| `SuntekSk7Device.releaseListeners()`, `UsbBarcodeScanner.close()`, `UsbEscPosPrinter.close()` | **Yes** | Safe in `Activity.onDestroy()` |
 
 ---
 
@@ -52,7 +52,7 @@ Pass `getApplicationContext()` to `SuntekKioskDevice.getInstance(...)` so the pr
 2. **Receipt Printer (`UsbEscPosPrinter`)**:
    - Register `UsbManager.ACTION_USB_DEVICE_DETACHED` and call `printer.close()` when the active printer disconnects.
    - Call `printer.close()` in `Activity.onDestroy()` (or use `try-with-resources` for short single-ticket jobs).
-3. **Serial UART (`SuntekKioskDevice`)**:
+3. **Serial UART (`SuntekSk7Device`)**:
    - Pair `startUartReceive(devPath, listener)` with `stopUartReceive(devPath)` and `closeUart(devPath)` when tearing down serial consumers.
    - In `Activity.onDestroy()`, guard `kiosk.releaseListeners()` with `if (isFinishing())` when sharing a singleton across multiple activities; `releaseListeners()` clears registered `UartDataListener` references while preserving internal registration slots so subsequent screens in the same process can re-attach cleanly.
 4. **Handlers & Worker Executors**:
@@ -95,7 +95,7 @@ if (Build.VERSION.SDK_INT >= 33) {
 
 ## 5. R8 / ProGuard Release Builds
 
-`sdk/suntek-kiosk-sdk-v2.0.0.jar` packages `META-INF/proguard/suntek-kiosk-sdk.pro`. Standard Android Gradle Plugin builds with `minifyEnabled true` preserve all required SDK symbols and AIDL classes automatically without requiring manual rules in your app's `proguard-rules.pro`.
+`sdk/suntek-sk7-sdk-v2.0.0.jar` packages `META-INF/proguard/suntek-sk7-sdk.pro`. Standard Android Gradle Plugin builds with `minifyEnabled true` preserve all required SDK symbols and AIDL classes automatically without requiring manual rules in your app's `proguard-rules.pro`.
 
 Always test release builds (`./gradlew assembleRelease`) on a real SK7 unit before shipping to verify AIDL/Binder reflection paths remain intact.
 

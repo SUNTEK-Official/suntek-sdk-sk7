@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.view.View;
@@ -10,12 +10,12 @@ import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.GpioDirection;
-import com.suntek.kiosk.sdk.GpioState;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.RelayMode;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
-import com.suntek.kiosk.sdk.Ws2812bLedController;
+import com.suntek.sk7.sdk.GpioDirection;
+import com.suntek.sk7.sdk.GpioState;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.RelayMode;
+import com.suntek.sk7.sdk.SuntekSk7Device;
+import com.suntek.sk7.sdk.Ws2812bLedController;
 
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -163,7 +163,7 @@ final class IoLedPanel {
         btnGpioRead.setOnClickListener(v -> {
             final int pin = gpioSpinner.getSelectedItemPosition() + 1;
             runBg(() -> {
-                SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+                SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
                 GpioDirection d = dev.getGpioDirection(pin);
                 GpioState s = dev.getGpioState(pin);
                 setOutput(String.format(Locale.US,
@@ -174,7 +174,7 @@ final class IoLedPanel {
         btnGpioHigh.setOnClickListener(v -> {
             final int pin = gpioSpinner.getSelectedItemPosition() + 1;
             runBg(() -> {
-                KioskResult<Void> r = SuntekKioskDevice.getInstance(activity)
+                KioskResult<Void> r = SuntekSk7Device.getInstance(activity)
                         .setGpio(pin, GpioDirection.OUTPUT, GpioState.HIGH);
                 setOutput(DemoI18n.t("GPIO " + pin + " 设为输出高电平: ", "GPIO " + pin + " -> OUTPUT HIGH: ") + r);
             });
@@ -182,14 +182,14 @@ final class IoLedPanel {
         btnGpioLow.setOnClickListener(v -> {
             final int pin = gpioSpinner.getSelectedItemPosition() + 1;
             runBg(() -> {
-                KioskResult<Void> r = SuntekKioskDevice.getInstance(activity)
+                KioskResult<Void> r = SuntekSk7Device.getInstance(activity)
                         .setGpio(pin, GpioDirection.OUTPUT, GpioState.LOW);
                 setOutput(DemoI18n.t("GPIO " + pin + " 设为输出低电平: ", "GPIO " + pin + " -> OUTPUT LOW: ") + r);
             });
         });
 
         btnRelay.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice dev = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device dev = SuntekSk7Device.getInstance(activity);
             RelayMode mode = dev.getRelayMode();
             int en = dev.getRelayEnabledRaw();
             setOutput(String.format(Locale.US,

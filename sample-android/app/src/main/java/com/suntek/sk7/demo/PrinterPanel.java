@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.app.PendingIntent;
@@ -17,10 +17,10 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.DeviceInfo;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
-import com.suntek.kiosk.sdk.UsbEscPosPrinter;
+import com.suntek.sk7.sdk.DeviceInfo;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.SuntekSk7Device;
+import com.suntek.sk7.sdk.UsbEscPosPrinter;
 
 import java.util.List;
 import java.util.Locale;
@@ -31,7 +31,7 @@ import java.util.concurrent.Executors;
  * Module 2: USB Host ESC/POS thermal receipt printer panel (discovery, permission, receipt + QR, cut).
  */
 final class PrinterPanel {
-    private static final String ACTION_USB_PERMISSION = "com.suntek.kiosk.demo.USB_PRINTER_PERMISSION";
+    private static final String ACTION_USB_PERMISSION = "com.suntek.sk7.demo.USB_PRINTER_PERMISSION";
 
     private final Activity activity;
     private final UsbManager usbManager;
@@ -249,7 +249,7 @@ final class PrinterPanel {
             }
         }
         String summary = "Model: SK7";
-        KioskResult<DeviceInfo> res = SuntekKioskDevice.getInstance(activity).getDeviceInfo();
+        KioskResult<DeviceInfo> res = SuntekSk7Device.getInstance(activity).getDeviceInfo();
         if (res.isOk()) {
             DeviceInfo d = res.getValue();
             summary = "Model: " + d.productModel + " | SN: " + d.serialNumber;

@@ -1,6 +1,6 @@
 # Migrating from SDK v1.x to v2.0.0 (SK7)
 
-This guide helps existing **SUNTEK SK7** integrators migrate Android applications from the archived `v1.0.0` board SDK (`sdk/smdt.jar` on branch `legacy/v1`) to **`v2.0.0`** (`sdk/suntek-kiosk-sdk-v2.0.0.jar` on `main`).
+This guide helps existing **SUNTEK SK7** integrators migrate Android applications from the archived `v1.0.0` board SDK (`sdk/smdt.jar` on branch `legacy/v1`) to **`v2.0.0`** (`sdk/suntek-sk7-sdk-v2.0.0.jar` on `main`).
 
 ---
 
@@ -22,24 +22,24 @@ If you need an unmodified copy of the original `v1.0.0` `smdt.jar` or legacy `Sm
 
 | Item | Legacy `v1.0.0` (`legacy/v1`) | Unified `v2.0.0` (`main`) |
 | :--- | :--- | :--- |
-| **SDK Artifact** | `sdk/smdt.jar` (`163 KB`) | `sdk/suntek-kiosk-sdk-v2.0.0.jar` |
-| **Primary Entry Point** | `android.app.smdt.SmdtManagerNew` | `com.suntek.kiosk.sdk.SuntekKioskDevice` |
+| **SDK Artifact** | `sdk/smdt.jar` (`163 KB`) | `sdk/suntek-sk7-sdk-v2.0.0.jar` |
+| **Primary Entry Point** | `android.app.smdt.SmdtManagerNew` | `com.suntek.sk7.sdk.SuntekSk7Device` |
 | **Peripheral Helpers** | None (custom app code required) | `UsbBarcodeScanner`, `UsbEscPosPrinter`, `Ws2812bLedController` |
 | **Error Handling** | Raw `int` codes (`0`, `-1`, etc.) or `null` | Immutable `KioskResult<T>` + pure-English `KioskError` |
 | **Validation & Caching** | Direct uncached Binder calls | Fail-closed `SdkValidators` + static/bounds/1s telemetry caches |
-| **R8 / ProGuard** | Manual rules required | Automatic keep rules bundled in `META-INF/proguard/suntek-kiosk-sdk.pro` |
+| **R8 / ProGuard** | Manual rules required | Automatic keep rules bundled in `META-INF/proguard/suntek-sk7-sdk.pro` |
 
 Update `app/build.gradle`:
 
 ```groovy
 dependencies {
     // Remove legacy libs/smdt.jar before adding v2.0.0 (never bundle both JARs together)
-    implementation files('libs/suntek-kiosk-sdk-v2.0.0.jar')
+    implementation files('libs/suntek-sk7-sdk-v2.0.0.jar')
 }
 ```
 
 > [!WARNING]
-> Do **not** include both `smdt.jar` and `suntek-kiosk-sdk-v2.0.0.jar` in the same module. For gradual migration, `suntek-kiosk-sdk-v2.0.0.jar` already includes the underlying binder classes so existing references continue to compile while you migrate module by module.
+> Do **not** include both `smdt.jar` and `suntek-sk7-sdk-v2.0.0.jar` in the same module. For gradual migration, `suntek-sk7-sdk-v2.0.0.jar` already includes the underlying binder classes so existing references continue to compile while you migrate module by module.
 
 ---
 
@@ -47,16 +47,16 @@ dependencies {
 
 ### Initialization & Device Identity
 
-| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekKioskDevice`) | Notes |
+| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekSk7Device`) | Notes |
 | :--- | :--- | :--- |
-| `SmdtManagerNew.getInstance(ctx)` | `SuntekKioskDevice.getInstance(ctx)` | Passes `getApplicationContext()` internally |
+| `SmdtManagerNew.getInstance(ctx)` | `SuntekSk7Device.getInstance(ctx)` | Passes `getApplicationContext()` internally |
 | *(manual null check)* | `kiosk.isServiceAvailable()` | Thread-safe with `2,000 ms` positive cache TTL & dead-object reset |
 | `info_getApiVersion()`, `info_getModel()`, `info_getSerialNumber()`, ... | `kiosk.getStaticDeviceInfo()` / `kiosk.getDeviceInfo()` | Cached static fields (`0` IPC after warm-up) + `1,000 ms` dynamic telemetry cache |
 | `info_getCpuUsage()`, `info_getCpuTemperature()` | `kiosk.getCpuUsage()`, `kiosk.getCpuTemperature()` | Coalesced inside the `1,000 ms` single-flight cache |
 
 ### Display & Kiosk System Bars
 
-| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekKioskDevice`) | Notes |
+| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekSk7Device`) | Notes |
 | :--- | :--- | :--- |
 | Multiple `disp_get*()` IPC calls | `kiosk.getDisplayStatus()` | Single immutable `DisplayStatus` snapshot with min/max bounds |
 | `disp_getLcdBackLightMaxMin` + `disp_setLcdBackLight(0, val, 0, false)` | `kiosk.setBacklight(level)` | Caches `[min..max]` bounds (`1` IPC per write) and clamps automatically |
@@ -68,7 +68,7 @@ dependencies {
 
 ### Watchdog, Audio, Network, Silent Apps & Peripherals
 
-| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekKioskDevice` & Helpers) | Notes |
+| `v1.0.0` (`SmdtManagerNew`) | `v2.0.0` (`SuntekSk7Device` & Helpers) | Notes |
 | :--- | :--- | :--- |
 | `sys_setWatchDog(en, sec)` / `sys_setWatchDogFeed()` | `setWatchdog(en, 15..3600)` / `feedWatchdog()` | Enforces safe `>= 15 s` minimum when enabled |
 | `sys_getVolumeMaxMin` + `sys_setVolume(v)` | `getVolume()` / `getVolumeMin()` / `getVolumeMax()` / `setVolume(v)` | Bounds cached after first query; `1` IPC per write |

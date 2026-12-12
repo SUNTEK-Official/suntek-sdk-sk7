@@ -1,6 +1,6 @@
 # Error Codes, Handling Patterns & Troubleshooting Guide (SK7)
 
-- **SDK Package**: `com.suntek.kiosk.sdk` (`sdk/suntek-kiosk-sdk-v2.0.0.jar`)
+- **SDK Package**: `com.suntek.sk7.sdk` (`sdk/suntek-sk7-sdk-v2.0.0.jar`)
 - **Verified Target**: SUNTEK SK7 Self-Service Kiosk (RK3576, Android 14, `smdtserver` `V3.1.1-release`)
 - **Technical Support**: [support@suntekai.com](mailto:support@suntekai.com)
 
@@ -8,7 +8,7 @@
 
 ## 1. Error Model & Handling Patterns
 
-`SuntekKioskDevice` normalizes all system-service return codes and client-side validation checks into immutable `KioskResult<T>` values paired with the pure-English `KioskError` enum. Peripheral helpers (`UsbBarcodeScanner`, `UsbEscPosPrinter`, `Ws2812bLedController`) expose explicit return values or error callbacks.
+`SuntekSk7Device` normalizes all system-service return codes and client-side validation checks into immutable `KioskResult<T>` values paired with the pure-English `KioskError` enum. Peripheral helpers (`UsbBarcodeScanner`, `UsbEscPosPrinter`, `Ws2812bLedController`) expose explicit return values or error callbacks.
 
 ### 1.1 Handling `KioskResult<T>`
 
@@ -43,7 +43,7 @@ if (!res.isOk()) {
 
 ### 1.2 Service Rebind & Async Callback Guarantees
 
-- **Automatic `DeadObjectException` Recovery**: When a remote Binder call throws `DeadObjectException`, `SuntekKioskDevice` clears the cached `manager` reference, resets `isServiceAvailable()` cache TTL, clears `uartRegistered`, and returns `KioskError.EXCEPTION` (`-5`) or safe default values. The next call attempts `SmdtManagerNew.getInstance(appContext)` automatically off the main thread.
+- **Automatic `DeadObjectException` Recovery**: When a remote Binder call throws `DeadObjectException`, `SuntekSk7Device` clears the cached `manager` reference, resets `isServiceAvailable()` cache TTL, clears `uartRegistered`, and returns `KioskError.EXCEPTION` (`-5`) or safe default values. The next call attempts `SmdtManagerNew.getInstance(appContext)` automatically off the main thread.
 - **One-Shot Callback Teardown**: `silentInstallApk` and `silentUninstallApp` wrap caller callbacks in an `AtomicReference` cleared immediately via `getAndSet(null)` upon completion or binder failure so finished `Activity` instances are never retained.
 
 ---

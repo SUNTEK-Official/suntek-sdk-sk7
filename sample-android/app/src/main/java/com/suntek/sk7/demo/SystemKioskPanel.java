@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -10,10 +10,10 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.DeviceInfo;
-import com.suntek.kiosk.sdk.DisplayStatus;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.DeviceInfo;
+import com.suntek.sk7.sdk.DisplayStatus;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.io.File;
 import java.util.Locale;
@@ -157,7 +157,7 @@ final class SystemKioskPanel {
         body.addView(pwrCard);
 
         btnInfo.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             KioskResult<DeviceInfo> ir = d.getDeviceInfo();
             KioskResult<DisplayStatus> dr = d.getDisplayStatus();
             if (!ir.isOk()) {
@@ -183,12 +183,12 @@ final class SystemKioskPanel {
         btnShot.setOnClickListener(v -> runBg(() -> {
             File dir = activity.getExternalFilesDir(null);
             String path = new File(dir != null ? dir : activity.getFilesDir(), "sk7_screenshot.png").getAbsolutePath();
-            KioskResult<Void> r = SuntekKioskDevice.getInstance(activity).takeScreenshot(path);
+            KioskResult<Void> r = SuntekSk7Device.getInstance(activity).takeScreenshot(path);
             setOutput(DemoI18n.t("系统截屏 ", "takeScreenshot(") + path + "): " + r);
         }));
 
         btnStatus.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             KioskResult<DisplayStatus> ds = d.getDisplayStatus();
             boolean next = !ds.isOk() || !ds.getValue().statusBarVisible;
             KioskResult<Void> r = d.setStatusBarVisible(next);
@@ -196,7 +196,7 @@ final class SystemKioskPanel {
         }));
 
         btnNav.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             KioskResult<DisplayStatus> ds = d.getDisplayStatus();
             boolean next = !ds.isOk() || !ds.getValue().navBarVisible;
             KioskResult<Void> r = d.setNavigationBarVisible(next);
@@ -204,26 +204,26 @@ final class SystemKioskPanel {
         }));
 
         btnImmersive.setOnClickListener(v -> runBg(() -> {
-            KioskResult<Void> r = SuntekKioskDevice.getInstance(activity).setKioskImmersive(false);
+            KioskResult<Void> r = SuntekSk7Device.getInstance(activity).setKioskImmersive(false);
             setOutput(DemoI18n.t("恢复全栏显示结果: ", "Restore all Kiosk bars: ") + r);
         }));
 
         btnDrag.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             boolean next = !d.isStatusBarDropDownEnabled();
             KioskResult<Void> r = d.setStatusBarDropDownEnabled(next);
             setOutput(DemoI18n.t("切换状态栏下拉=", "setStatusBarDropDownEnabled(") + next + "): " + r);
         }));
 
         btnIme.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             boolean next = !d.isSoftKeyboardEnabled();
             KioskResult<Void> r = d.setSoftKeyboardEnabled(next);
             setOutput(DemoI18n.t("切换系统软键盘=", "setSoftKeyboardEnabled(") + next + "): " + r);
         }));
 
         btnWdtQuery.setOnClickListener(v -> runBg(() -> {
-            SuntekKioskDevice d = SuntekKioskDevice.getInstance(activity);
+            SuntekSk7Device d = SuntekSk7Device.getInstance(activity);
             setOutput(String.format(Locale.US,
                     DemoI18n.t(
                             "看门狗启用=%s，超时=%ds | 定时开关机=%s (%s) | ADB USB=%s 网络=%s",
@@ -234,18 +234,18 @@ final class SystemKioskPanel {
         }));
 
         btnWdtFeed.setOnClickListener(v -> runBg(() -> {
-            KioskResult<Void> r = SuntekKioskDevice.getInstance(activity).feedWatchdog();
+            KioskResult<Void> r = SuntekSk7Device.getInstance(activity).feedWatchdog();
             setOutput(DemoI18n.t("看门狗喂狗结果: ", "feedWatchdog(): ") + r);
         }));
 
         btnReboot.setOnClickListener(v -> confirmAction(
                 DemoI18n.t("确认重启 SK7？", "Confirm Reboot?"),
                 () -> setOutput(DemoI18n.t("重启指令结果: ", "reboot(): ")
-                        + SuntekKioskDevice.getInstance(activity).reboot())));
+                        + SuntekSk7Device.getInstance(activity).reboot())));
         btnShutdown.setOnClickListener(v -> confirmAction(
                 DemoI18n.t("确认关闭 SK7 电源？", "Confirm Shutdown?"),
                 () -> setOutput(DemoI18n.t("关机指令结果: ", "shutdown(): ")
-                        + SuntekKioskDevice.getInstance(activity).shutdown())));
+                        + SuntekSk7Device.getInstance(activity).shutdown())));
 
         loadInitialDisplayAsync();
     }
@@ -265,7 +265,7 @@ final class SystemKioskPanel {
 
     private void loadInitialDisplayAsync() {
         runBg(() -> {
-            KioskResult<DisplayStatus> initDisp = SuntekKioskDevice.getInstance(activity).getDisplayStatus();
+            KioskResult<DisplayStatus> initDisp = SuntekSk7Device.getInstance(activity).getDisplayStatus();
             if (destroyed || !initDisp.isOk()) return;
             DisplayStatus ds = initDisp.getValue();
             final int min = ds.backlightMin;
@@ -289,7 +289,7 @@ final class SystemKioskPanel {
         runBg(() -> {
             int val = pendingBrightness.getAndSet(-1);
             if (val >= 0 && !destroyed) {
-                KioskResult<Void> r = SuntekKioskDevice.getInstance(activity).setBacklight(val);
+                KioskResult<Void> r = SuntekSk7Device.getInstance(activity).setBacklight(val);
                 setOutput(DemoI18n.t("设置背光亮度 ", "setBacklight(") + val + "): " + r);
             }
         });

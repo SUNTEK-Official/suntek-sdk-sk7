@@ -1,4 +1,4 @@
-package com.suntek.kiosk.demo;
+package com.suntek.sk7.demo;
 
 import android.Manifest;
 import android.app.Activity;
@@ -24,10 +24,10 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.suntek.kiosk.sdk.DeviceInfo;
-import com.suntek.kiosk.sdk.KioskResult;
-import com.suntek.kiosk.sdk.SdkBuildInfo;
-import com.suntek.kiosk.sdk.SuntekKioskDevice;
+import com.suntek.sk7.sdk.DeviceInfo;
+import com.suntek.sk7.sdk.KioskResult;
+import com.suntek.sk7.sdk.SdkBuildInfo;
+import com.suntek.sk7.sdk.SuntekSk7Device;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -403,7 +403,7 @@ public class MainActivity extends Activity {
         if (systemKioskPanel != null) systemKioskPanel.onDestroy();
         if (isFinishing()) {
             try {
-                SuntekKioskDevice.getInstance(this).releaseListeners();
+                SuntekSk7Device.getInstance(this).releaseListeners();
             } catch (Throwable ignored) {
             }
         }
@@ -533,7 +533,7 @@ public class MainActivity extends Activity {
         try {
             bannerWorker.execute(() -> {
                 if (destroyed) return;
-                SuntekKioskDevice dev = SuntekKioskDevice.getInstance(getApplicationContext());
+                SuntekSk7Device dev = SuntekSk7Device.getInstance(getApplicationContext());
                 boolean avail = dev.isServiceAvailable();
                 String msg;
                 if (avail) {
